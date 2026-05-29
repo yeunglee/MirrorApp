@@ -1,24 +1,24 @@
-﻿namespace MirrorApp
+namespace MirrorApp;
+
+public partial class MainPage : ContentPage
 {
-    public partial class MainPage : ContentPage
+    public MainPage()
     {
-        int count = 0;
+        InitializeComponent();
+    }
 
-        public MainPage()
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await RequestCameraPermission();
+    }
+
+    private static async Task RequestCameraPermission()
+    {
+        var status = await Permissions.CheckStatusAsync<Permissions.Camera>();
+        if (status != PermissionStatus.Granted)
         {
-            InitializeComponent();
-        }
-
-        private void OnCounterClicked(object? sender, EventArgs e)
-        {
-            count++;
-
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            await Permissions.RequestAsync<Permissions.Camera>();
         }
     }
 }
