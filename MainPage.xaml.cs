@@ -31,10 +31,10 @@ public partial class MainPage : ContentPage
                 if (status == PermissionStatus.Granted) break;
 
                 bool continueRequest = await DisplayAlertAsync(
-                    "Camera Permission Required",
-                    "Camera permission is needed to show the mirror. Please grant camera access.",
-                    "Continue to Request",
-                    "Exit");
+                    AppResources.GetString("CameraPermissionTitle"),
+                    AppResources.GetString("CameraPermissionMessage"),
+                    AppResources.GetString("ContinueToRequest"),
+                    AppResources.GetString("Exit"));
 
                 if (!continueRequest)
                 {
