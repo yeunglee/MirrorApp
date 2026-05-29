@@ -62,7 +62,9 @@ public partial class CameraViewHandler : ViewHandler<CameraView, PreviewView>
                 : CameraSelector.DefaultBackCamera;
 
             _preview = new Preview.Builder().Build();
-            _preview.SetSurfaceProvider(PlatformView.SurfaceProvider!);
+            _preview.SetSurfaceProvider(
+                AndroidX.Core.Content.ContextCompat.GetMainExecutor(activity),
+                PlatformView.SurfaceProvider!);
 
             _cameraProvider.UnbindAll();
             _cameraProvider.BindToLifecycle(lifecycleOwner, cameraSelector, _preview);
